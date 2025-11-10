@@ -1,0 +1,45 @@
+<div class="container mt-5">
+  <h1>About This Project</h1>
+
+  <div class="mt-4">
+    <h2>Data Sources</h2>
+    <p>This application uses data from the OpenFootball JSON API, a free and open public domain football data source.</p>
+
+    <h3>Leagues Tracked (2024/25 Season):</h3>
+    <ul>
+      <% @leagues.each do |league| %>
+        <li><strong><%= league.name %></strong> (<%= league.country %>)</li>
+      <% end %>
+    </ul>
+
+    <h3>Data Structure:</h3>
+    <p>The data includes:</p>
+    <ul>
+      <li>Match dates and times</li>
+      <li>Home and away teams</li>
+      <li>Full-time scores</li>
+      <li>Half-time scores</li>
+      <li>Match rounds (Matchdays)</li>
+    </ul>
+
+    <h3>Database Schema:</h3>
+    <p>The application uses three main database tables:</p>
+    <ul>
+      <li><strong>Leagues:</strong> Stores information about each football league</li>
+      <li><strong>Teams:</strong> Stores all unique teams across all leagues</li>
+      <li><strong>Matches:</strong> Stores all match data with relationships to leagues and teams</li>
+    </ul>
+
+    <h3>Relationships:</h3>
+    <ul>
+      <li>A League has many Matches (one-to-many)</li>
+      <li>A Team has many Matches as home team (one-to-many)</li>
+      <li>A Team has many Matches as away team (one-to-many)</li>
+      <li>A Match belongs to a League</li>
+      <li>A Match belongs to two Teams (home and away)</li>
+    </ul>
+
+    <h3>Data Source Credits:</h3>
+    <p>Data provided by <a href="https://github.com/openfootball/football.json" target="_blank">OpenFootball</a></p>
+  </div>
+</div>

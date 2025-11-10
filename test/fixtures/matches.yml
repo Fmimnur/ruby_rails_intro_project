@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  league: one
+  home_team: one
+  away_team: one
+  match_date: 2025-11-04
+  match_time: MyString
+  round: MyString
+  home_score: 1
+  away_score: 1
+  home_halftime_score: 1
+  away_halftime_score: 1
+
+two:
+  league: two
+  home_team: two
+  away_team: two
+  match_date: 2025-11-04
+  match_time: MyString
+  round: MyString
+  home_score: 1
+  away_score: 1
+  home_halftime_score: 1
+  away_halftime_score: 1

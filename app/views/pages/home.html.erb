@@ -1,0 +1,80 @@
+<div class="container mt-5">
+  <div class="text-center mb-5">
+    <h1 class="display-4">⚽ European Football Tracker</h1>
+    <p class="lead">Track matches from Europe's top 5 football leagues</p>
+  </div>
+
+  <div class="row text-center mb-5">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="display-4"><%= @total_leagues %></h2>
+          <p class="text-muted">Leagues</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="display-4"><%= @total_teams %></h2>
+          <p class="text-muted">Teams</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="display-4"><%= @total_matches %></h2>
+          <p class="text-muted">Matches</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <%= link_to leagues_path, class: "btn btn-primary btn-lg btn-block w-100" do %>
+        Browse Leagues
+      <% end %>
+    </div>
+    <div class="col-md-6 mb-3">
+      <%= link_to teams_path, class: "btn btn-success btn-lg btn-block w-100" do %>
+        Browse Teams
+      <% end %>
+    </div>
+  </div>
+
+  <div class="row mt-3">
+    <div class="col-md-12 mb-3">
+      <%= link_to matches_path, class: "btn btn-info btn-lg btn-block w-100" do %>
+        Browse All Matches
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mt-5">
+    <h3>Recent Matches</h3>
+    <div class="list-group">
+      <% @recent_matches.each do |match| %>
+        <div class="list-group-item">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <strong><%= match.home_team.name %></strong> vs <strong><%= match.away_team.name %></strong>
+              <br>
+              <small class="text-muted"><%= match.league.name %> - <%= match.round %></small>
+            </div>
+            <div>
+              <% if match.home_score && match.away_score %>
+                <span class="badge bg-primary"><%= match.home_score %> - <%= match.away_score %></span>
+              <% else %>
+                <span class="badge bg-secondary">Scheduled</span>
+              <% end %>
+              <br>
+              <small><%= match.match_date %></small>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
